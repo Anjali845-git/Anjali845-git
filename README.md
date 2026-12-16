@@ -8,6 +8,7 @@
 
 I enjoy turning ideas into working AI projects, from language and vision to health and climate.
 
+<a href="https://anjali845-git.github.io/Anjali845-git/"><img alt="My website" src="https://img.shields.io/badge/✨_My_website-6a3fb5?style=for-the-badge"></a>
 <a href="https://www.linkedin.com/in/anjali-singh-aiml/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge"></a>
 <a href="mailto:1205anjalisingh@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"></a>
 <a href="https://www.instagram.com/anjali_singh_1205/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-C13584?style=for-the-badge&logo=instagram&logoColor=white"></a>
