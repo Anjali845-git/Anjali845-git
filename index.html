@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anjali Singh</title>
+<meta name="claude:search" content="Personal portfolio website of Anjali Singh, an AI and machine learning student. Thousands of animated stars spell the name in English and Hindi, then form Madhubani-style drawings for each project while scrolling. Includes a playable email sorting game, a bias demo, a river timeline and contact links.">
+<meta name="description" content="Anjali Singh, AI and machine learning student. Projects in language, vision, health and fairness, told through a Mithila night sky.">
+<meta property="og:title" content="Anjali Singh">
+<meta property="og:description" content="AI projects told through a Mithila night sky.">
+<meta name="theme-color" content="#1a1147">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231a1147'/%3E%3Cpath d='M4 16Q13 5 22 16Q13 27 4 16ZM21 16L29 9V23Z' fill='%23ff8ac4'/%3E%3Ccircle cx='10' cy='14.500' r='2' fill='%231a1147'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark;--night:#1a1147;--deep:#110a31;--plum:#4b2a91;--rose:#a2407f;--pink:#ff9fd0;--gold:#ffc766;--sky:#9ad4ff;--ink:#fff6fb;--soft:#d9cdf3;--show:"Yatra One","Mukta",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font:18px/1.6 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip;position:relative}
+a{color:inherit}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--show);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,60px)}
+p{margin:0;max-width:34em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
+button,.btn{font:700 17px/1 Mukta,system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:24px 24px 24px 6px;background:var(--pink);color:var(--deep);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;transition:transform .35s cubic-bezier(.3,1.8,.5,1),border-radius .35s,background .2s}
+button:hover,.btn:hover{transform:translateY(-3px) rotate(-1.5deg);border-radius:6px 24px 24px 24px;background:var(--gold)}
+button:active,.btn:active{transform:scale(.95)}
+.sky{position:absolute;inset:0 0 auto;height:135vh;background:linear-gradient(#140c3b,#2b1a6b 34%,#6b328f 60%,#a2407f 74%,var(--night) 74.100%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#fish{position:fixed;left:0;top:0;width:84px;height:48px;margin:-24px 0 0 -42px;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s}
+#fish.on{opacity:1}
+#fish .tail{transform-origin:62px 24px;animation:tail .5s ease-in-out infinite alternate}
+@keyframes tail{from{transform:scaleX(1) skewY(-9deg)}to{transform:scaleX(.78) skewY(9deg)}}
+header{position:fixed;z-index:9;inset:0 0 auto;display:flex;align-items:center;gap:6px;padding:10px max(16px,3vw)}
+header a,header button{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;font-size:16px;font-weight:600;text-decoration:none;border-radius:22px;background:rgba(17,10,49,.72);color:var(--ink)}
+header a:first-child{font:25px/1 var(--show);margin-right:auto;color:var(--pink)}
+header a:hover,header button:hover{background:var(--plum);transform:none;border-radius:22px}
+main,footer{position:relative;z-index:3}
+section{position:relative}
+
+.hero{overflow-x:clip;height:100svh;min-height:620px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+.hero .copy{margin-top:max(47svh,290px);position:relative;z-index:2}
+.hero h1{font-size:clamp(29px,3.8vw,48px);max-width:17em;margin-inline:auto}
+.hero p{margin:10px auto 0;color:#f1e4ff;font-size:clamp(17px,1.600vw,20px)}
+.land{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:29svh;min-height:180px;pointer-events:none;overflow:visible}
+.boat{animation:drift 26s linear infinite}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(1600px)}}
+.rock{animation:rock 3.5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes rock{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg) translateY(3px)}}
+.glint{animation:glint 4s ease-in-out infinite alternate}
+@keyframes glint{to{transform:translateX(36px);opacity:.3}}
+
+.work{min-height:130svh;display:grid;align-items:center;grid-template-columns:1fr 1fr;padding:12vh max(5vw,20px)}
+.work>div{max-width:560px;justify-self:center;width:100%}
+.work.r>div{grid-column:2}
+.work p{margin-top:16px;color:var(--soft)}
+.work .ask{font-size:21px;line-height:1.45;color:var(--ink)}
+.work .btn{margin-top:26px}
+.toy{margin-top:26px;background:var(--deep);border-radius:30px 30px 30px 8px;padding:20px}
+.toy p{margin:0 0 14px;font-size:17px}
+.toy output{display:block;font-size:17px;margin-top:14px;min-height:3.200em;color:var(--ink)}
+.pics{display:grid;grid-template-columns:1.150fr 1fr;gap:16px;align-items:center;margin-bottom:16px}
+.pics b{font:400 23px/1.3 var(--show);display:block}
+.frame{perspective:700px}
+.frame svg{display:block;width:100%;border-radius:14px;transform:rotate(-2deg);transition:transform .45s cubic-bezier(.5,0,.2,1)}
+.frame.go svg{transform:rotateY(90deg)}
+#dots{display:grid;grid-template-columns:repeat(25,1fr);gap:5px;margin-bottom:18px}
+#dots i{aspect-ratio:1;border-radius:50%;background:#6d5ab0;transition:background .4s,transform .7s cubic-bezier(.3,1.900,.4,1)}
+#dots i.x{background:var(--gold);transform:scale(1.750)}
+.mail{display:grid;grid-template-columns:1fr auto;gap:4px 14px;background:#fff6fb;color:#1d1240;border-radius:8px 22px 22px 22px;padding:18px 20px;margin-bottom:14px}
+.mail b{font:400 25px/1.2 var(--show)}
+.mail span{font-size:16px}.mail .score{font-size:30px;color:#a2407f}
+.mail.in{animation:mail .5s cubic-bezier(.2,1.300,.4,1)}
+@keyframes mail{from{transform:translate(50px,-30px) rotate(7deg);opacity:0}}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.acts button{padding:0 4px;justify-content:center;font-size:16px}
+.score{font:400 25px/1 var(--show);color:var(--gold)}
+
+.trip{padding:16vh max(5vw,20px) 10vh}
+.trip h2,.lamps h2{text-align:center}
+.river{position:relative;max-width:980px;margin:7vh auto 0}
+.river svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stop{position:relative;width:40%;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+.stop:nth-of-type(even){margin-left:60%}
+.stop h3{font-size:clamp(27px,3vw,38px);color:var(--gold)}
+.stop p{color:var(--soft);margin-top:6px}
+
+.lamps{padding:10vh max(4vw,16px) 22vh;overflow:hidden}
+.lamps ul{list-style:none;margin:7vh auto 0;padding:0;max-width:1100px;display:flex;flex-wrap:wrap;justify-content:center;gap:34px 20px}
+.lamps li{width:138px;text-align:center;font-weight:600;animation:bob 4s ease-in-out infinite alternate;transition:color .3s}
+.lamps li:nth-child(3n+1){margin-top:26px}
+.lamps li:hover{color:var(--gold)}
+.lamps svg{display:block;width:92px;margin:0 auto 4px;transition:transform .5s cubic-bezier(.3,1.800,.4,1)}
+.lamps li:hover svg{transform:scale(1.200) rotate(-5deg)}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .9s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-7px) rotate(-2deg)}to{transform:translateY(8px) rotate(2deg)}}
+@keyframes fl{from{transform:scale(.94,1) skewX(-5deg)}to{transform:scale(1.050,1.130) skewX(6deg)}}
+
+footer{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:50svh 20px 34px}
+footer h2{font-size:clamp(38px,6.500vw,80px)}
+footer .mailto{font-size:clamp(19px,2.600vw,28px);margin-top:14px;color:var(--pink);text-underline-offset:7px;text-decoration-thickness:2px;overflow-wrap:anywhere}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+footer small{margin-top:38px;font-size:15px;color:var(--soft);max-width:44em}
+
+.still *,.still *::before{animation-play-state:paused!important}
+@media(max-width:820px){
+ .work,.work.r{display:flex;align-items:flex-end;min-height:150svh;padding:62svh 14px 8svh}
+ .work>div{max-width:620px;margin:auto;background:rgba(17,10,49,.93);border-radius:30px 30px 30px 8px;padding:28px 22px}
+ .toy{background:var(--night);padding:16px;margin-inline:-6px}
+ .stop{width:46%;min-height:230px}.stop:nth-of-type(even){margin-left:54%}
+ #fish{width:60px;height:34px;margin:-17px 0 0 -30px}
+ .lamps li{width:100px}.lamps ul{gap:26px 10px}
+}
+@media(max-width:480px){header{gap:4px;padding-inline:10px}header a,header button{padding:0 11px;font-size:15px}header .opt{display:none}.acts{grid-template-columns:1fr 1fr}body{font-size:17px}.pics{gap:12px}.pics b{font-size:20px}#dots{gap:3px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}#fish{display:none}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<svg id="fish" viewBox="0 0 84 48" aria-hidden="true">
+ <g class="tail"><path d="M58 24Q72 8 83 5Q76 24 83 43Q72 40 58 24Z" fill="#ffc766"/><path d="M64 24L79 12M65 24H77M64 24L79 36" stroke="#a2407f" stroke-width="2"/></g>
+ <path d="M30 7Q40 -3 50 11ZM30 41Q38 51 47 38Z" fill="#9ad4ff"/>
+ <path d="M2 24Q28 -4 64 24Q28 52 2 24Z" fill="#ff8ac4"/><path d="M24 11Q32 24 24 37M33 11Q41 24 33 37M42 14Q49 24 42 34M50 18Q54 24 50 30" fill="none" stroke="#a2407f" stroke-width="2"/>
+ <circle cx="15" cy="21" r="5.500" fill="#fff"/><circle cx="14" cy="21" r="2.700" fill="#110a31"/>
+</svg>
+
+<header>
+ <a href="#top" aria-label="Back to top" lang="hi">अंजलि</a>
+ <a href="#work">Work</a><a href="#journey" class="opt">Journey</a><a href="#hello">Say hello</a>
+ <button id="pause" type="button" aria-pressed="false">Pause</button>
+</header>
+
+<main id="top">
+<section class="hero" data-s="name">
+ <div class="copy"><h1>I'm Anjali Singh. I build AI, then check if it really works.</h1>
+ <p>AI and machine learning student, India. Move through the stars, or tap the sky.</p></div>
+ <svg class="land" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 130Q160 60 330 112T690 92T1060 108T1440 74V330H0Z" fill="#73307f"/>
+  <g fill="#3c2078"><path d="M0 176H150V150H190V124H214Q220 84 236 60Q252 84 258 124H282V150H330V176H470V158H520V176H640V190H760V150H800V118H822Q828 66 850 34Q872 66 878 118H900V150H946V176H1080V156H1130V134Q1156 92 1182 134V156H1240V176H1440V330H0Z"/>
+  <path d="M236 60V42M850 34V12M1156 100V82" stroke="#3c2078" stroke-width="4"/><path d="M236 42l20 6-20 7zM850 12l24 7-24 8zM1156 82l18 5-18 6z" fill="#ff9fd0"/></g>
+  <g fill="#ffc766"><path d="M226 150V134Q236 120 246 134V150ZM838 150V130Q850 112 862 130V150ZM1148 156V144Q1156 134 1164 144V156Z"/><path d="M40 160h8v10h-8zM96 160h8v10h-8zM360 186h8v10h-8zM420 186h8v10h-8zM560 188h8v10h-8zM980 186h8v10h-8zM1030 186h8v10h-8zM1290 186h8v10h-8zM1360 186h8v10h-8z"/></g>
+  <g stroke="#28155d" stroke-width="9" fill="none" stroke-linecap="round"><path d="M1330 250Q1318 170 1346 96"/><path d="M1346 96Q1310 74 1282 100M1346 96Q1318 106 1308 136M1346 96Q1346 60 1318 48M1346 96Q1372 62 1398 74M1346 96Q1386 92 1402 122M1346 96Q1364 110 1366 140" stroke-width="7"/><path d="M96 250Q112 190 92 128"/><path d="M92 128Q60 106 36 126M92 128Q66 136 58 162M92 128Q96 98 72 84M92 128Q116 98 138 110M92 128Q130 126 140 152" stroke-width="7"/></g>
+  <path d="M0 214H560L590 226H900L930 214H1440V330H0Z" fill="#28155d"/><path d="M0 232H1440V330H0Z" fill="#1f1250"/>
+  <path d="M0 246Q60 238 120 246T240 246T360 246T480 246T600 246T720 246T840 246T960 246T1080 246T1200 246T1320 246T1440 246V330H0Z" fill="#1a1147"/>
+  <g class="glint" stroke-width="4" stroke-linecap="round"><path d="M214 264h44M222 282h28M826 264h50M836 284h30M1140 266h32" stroke="#ffc766"/><path d="M420 272h60M610 290h44M1010 286h60M60 288h50M1290 280h56" stroke="#6b328f"/></g>
+  <g class="boat"><g class="rock"><path d="M0 262Q62 290 132 258Q118 296 66 296Q16 296 0 262Z" fill="#ff8ac4"/><path d="M16 276Q64 294 118 272" stroke="#a2407f" stroke-width="4" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M42 270Q42 236 68 236T94 268Z" fill="#9ad4ff"/><path d="M54 268V250M68 270V242M82 268V250" stroke="#4b2a91" stroke-width="3"/><path d="M112 264V238" stroke="#fff6fb" stroke-width="3"/><circle cx="112" cy="234" r="6" fill="#ffc766"/></g></g>
+ </svg>
+</section>
+
+<section class="work" id="work" data-s="eye"><div>
+ <h2>Do these models really see?</h2>
+ <p class="ask">MaithBhoj-MM tests 12 vision-language models on news in Bhojpuri and Maithili, two languages AI often skips.</p>
+ <div class="toy"><div class="pics"><div><b>Boat race draws a crowd at the river</b></div><div class="frame" id="frame"><svg viewBox="0 0 160 110" id="photo" role="img" aria-label="A boat on a river"></svg></div></div>
+ <button id="swap" type="button">Give it the wrong photo</button>
+ <output id="seen">The model gets the story and its own photo. Now try swapping it.</output></div>
+ <a class="btn" href="https://github.com/Anjali845-git/multimodal-benchmark">See the benchmark</a>
+</div></section>
+
+<section class="work r" data-s="brain"><div>
+ <h2>Reading a score from a brain scan</h2>
+ <p class="ask">Can simple MRI measurements predict how someone does on a memory and thinking test?</p>
+ <p>A little. For 198 people aged 60 or over, my best model was off by 2.63 points on average. Always guessing the middle score was off by 2.75. I report that small gap openly, and show which measurements the model relied on.</p>
+ <a class="btn" href="https://github.com/Anjali845-git/mri-cognitive-score-prediction">Read the study</a>
+</div></section>
+
+<section class="work" data-s="sun"><div>
+ <h2>What's in the air today?</h2>
+ <p class="ask">During my IIIT Allahabad internship, I compared ten models on seven years of air and weather data from Hyderabad.</p>
+ <p>The app lets you pick a day, change its readings and watch the air quality estimate respond. It works on same-day readings, so predicting tomorrow is the next challenge.</p>
+ <a class="btn" href="https://github.com/Anjali845-git/IIITA-Air-Quality-Prediction-Framework">Explore the framework</a>
+</div></section>
+
+<section class="work r" data-s="stupa"><div>
+ <h2>A complaint should never get lost</h2>
+ <p class="ask">A team project for a government office in Nalanda, home of one of the world's oldest universities.</p>
+ <p>Staff can photograph a complaint on a phone, follow the case, spot duplicates and draft the email to the right officer.</p>
+ <a class="btn" href="https://github.com/Anjali845-git/nalanda-project/tree/phase-3">Look inside</a>
+</div></section>
+
+<section class="work" data-s="scales"><div>
+ <h2>Same person, different answer</h2>
+ <p class="ask">An income model makes a prediction. Change only the person's recorded sex. Does the answer hold?</p>
+ <div class="toy"><div id="dots" role="img" aria-label="200 dots, each one a prediction"></div>
+ <button id="flip" type="button">Flip the record</button>
+ <output id="flipped">Each dot is one prediction. There are 200 here.</output></div>
+ <a class="btn" href="https://github.com/Anjali845-git/bias-measurement-ml">See how I measured it</a>
+</div></section>
+
+<section class="work r" data-s="bird"><div>
+ <h2>Can you beat the inbox?</h2>
+ <p class="ask">I built an inbox that scores how well AI agents handle email. Here are the same eight emails and the same scoring.</p>
+ <div class="toy"><div class="mail" id="mail"><b id="subj"></b><span class="score" id="score">0</span><span id="info"></span></div>
+ <div class="acts" id="acts"><button type="button" data-a="DELETE">Delete</button><button type="button" data-a="CLASSIFY">File it</button><button type="button" data-a="REPLY">Reply</button><button type="button" data-a="ESCALATE">Escalate</button></div>
+ <output id="say" aria-live="polite">A perfect run scores 9.</output></div>
+ <a class="btn" href="https://github.com/Anjali845-git/email-triage-env">Open the environment</a>
+</div></section>
+
+<section class="trip" id="journey" data-s="river">
+ <h2>Follow the fish</h2>
+ <div class="river" id="river">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0C50 8 60 10 60 17S40 40 40 50S60 72 60 83S50 94 50 100" fill="none" stroke="#33207a" stroke-width="46" vector-effect="non-scaling-stroke"/><clipPath id="cut"><rect id="cutr" x="-50" y="-1" width="200" height="0"/></clipPath><path id="flow" clip-path="url(#cut)" d="M50 0C50 8 60 10 60 17S40 40 40 50S60 72 60 83S50 94 50 100" fill="none" stroke="#9ad4ff" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+  <div class="stop"><h3>IIT Patna</h3><p>Research internship. Cleaning and exploring a large set of cultural data.</p></div>
+  <div class="stop"><h3>IIIT Allahabad</h3><p>Summer internship, May to July 2026. Building the air quality framework.</p></div>
+  <div class="stop"><h3>Right now</h3><p>Finishing MaithBhoj-MM, and asking models harder questions.</p></div>
+ </div>
+</section>
+
+<section class="lamps" data-s="river">
+ <h2>Lamps I keep lit</h2>
+ <ul id="lamps"></ul>
+</section>
+</main>
+
+<footer id="hello" data-s="lotus">
+ <h2>Let's make something good</h2>
+ <a class="mailto" href="mailto:1205anjalisingh@gmail.com">1205anjalisingh@gmail.com</a>
+ <nav aria-label="Social links"><a class="btn" href="https://www.linkedin.com/in/anjali-singh-aiml/">LinkedIn</a><a class="btn" href="https://github.com/Anjali845-git">GitHub</a><a class="btn" href="https://www.instagram.com/anjali_singh_1205/">Instagram</a></nav>
+ <small>The drawings are inspired by Madhubani painting from Mithila, the home of the Maithili language.</small>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), TAU=Math.PI*2, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let paused=false;
+const P='#ff9fd0',G='#ffc766',B='#9ad4ff',W='#fff6fb',V='#c9b3ff';
+
+/* ---- toys ---- */
+const PH=[['A boat on a river','<rect width="160" height="110" fill="#f7b3cf"/><circle cx="122" cy="28" r="15" fill="#fff0c9"/><path d="M0 62H160V110H0Z" fill="#4b62b8"/><path d="M34 66Q80 86 126 64Q116 88 80 88T34 66Z" fill="#7a2452"/><path d="M78 68V24L112 60Z" fill="#fff6fb"/><path d="M14 96h34M96 100h44" stroke="#9ad4ff" stroke-width="3"/>'],
+['A bowl of mangoes','<rect width="160" height="110" fill="#8fd0e8"/><path d="M0 78H160V110H0Z" fill="#a2407f"/><path d="M50 54Q42 24 66 26Q88 32 78 60ZM78 58Q74 28 98 28Q120 36 108 62Z" fill="#ffb93f"/><path d="M66 26q6-14 18-12q-4 12-18 12z" fill="#2e7d4f"/><path d="M34 56H126Q120 94 80 94T34 56Z" fill="#4b2a91"/>'],
+['A cricket bat and ball','<rect width="160" height="110" fill="#ffd98f"/><path d="M0 80H160V110H0Z" fill="#4c9a5e"/><path d="M60 14l14-4 22 62q-8 12-20 7z" fill="#b5713a"/><path d="M62 14L56-4" stroke="#1a1147" stroke-width="8"/><circle cx="118" cy="78" r="12" fill="#c5283d"/><path d="M110 72q8 6 16 12" stroke="#fff" stroke-width="2"/>']];
+let ph=0; const show=()=>{ $('photo').innerHTML=PH[ph][1]; $('photo').setAttribute('aria-label',PH[ph][0]) }; show();
+$('swap').onclick=()=>{ $('frame').classList.add('go'); setTimeout(()=>{ ph=ph?0:1+Math.floor(Math.random()*2); show(); $('frame').classList.remove('go');
+  $('swap').textContent=ph?'Give the right photo back':'Give it the wrong photo';
+  $('seen').textContent=ph?'Hardly any difference. Comparing right and wrong photos, 0 of 56 tests showed a significant change.':'Back to the right photo, and still hardly any difference. That is the problem.' },calm?0:380) };
+
+$('dots').innerHTML='<i></i>'.repeat(200); let fl=false;
+$('flip').onclick=()=>{ const d=[...$('dots').children]; fl=!fl; d.forEach(x=>x.className='');
+  if(fl){ const s=new Set(); while(s.size<13)s.add(Math.floor(Math.random()*200)); [...s].forEach((i,k)=>setTimeout(()=>{ if(fl)d[i].className='x' },calm?0:k*55)) }
+  $('flip').textContent=fl?'Flip it back':'Flip the record';
+  $('flipped').textContent=fl?'13 of 200 change their answer. That is the 6.5% I measured on 2,000 real test rows.':'Each dot is one prediction. There are 200 here.' };
+
+const M=[['You won a prize!','spam','low','DELETE'],['Claim your reward','spam','low','DELETE'],['Q3 report due','internal','medium','CLASSIFY'],['Server outage NOW','internal','high','ESCALATE'],['Team lunch Friday','internal','low','CLASSIFY'],['Contract renewal','client','high','ESCALATE'],['Product feedback','client','medium','REPLY'],['Invoice query','client','high','REPLY']];
+const VERB={DELETE:'deleted',CLASSIFY:'filed',REPLY:'answered',ESCALATE:'escalated'}; let m=0,sc=0;
+const deal=()=>{ $('subj').textContent=M[m][0]; $('info').textContent=`From: ${M[m][1]}. Priority: ${M[m][2]}. Email ${m+1} of 8`; $('score').textContent=+sc.toFixed(1); $('mail').classList.remove('in'); void $('mail').offsetWidth; $('mail').classList.add('in') }; deal();
+$('acts').onclick=e=>{ const a=e.target.dataset.a; if(!a)return; if(m>7){ m=0; sc=0; $('say').textContent='A perfect run scores 9.'; [...$('acts').children].forEach((b,i)=>{ b.hidden=false; if(!i)b.textContent='Delete' }); $('acts').style.gridTemplateColumns=''; return deal() }
+  const [s,t,p,c]=M[m], r=a==='DELETE'?(t==='spam'?1:-1):a===c?(a==='CLASSIFY'?1.5:1):a==='ESCALATE'&&p==='high'?.3:-.5; sc+=r; m++;
+  const last=`${r>0?'+':'−'}${Math.abs(r)}. ${r>=1?'Spot on.':`“${s}” should be ${VERB[c]}.`}`;
+  if(m<8){ $('say').textContent=last; deal() }
+  else{ const f=+sc.toFixed(1); $('subj').textContent='Inbox zero'; $('info').textContent=`You scored ${f} out of 9`; $('score').textContent=f; $('say').textContent=last+' '+(f>=9?'A perfect run!':f>=6?'Good instincts.':'Tricky, isn’t it?');
+    [...$('acts').children].forEach((b,i)=>{ b.hidden=i>0; if(!i)b.textContent='Play again' }); $('acts').style.gridTemplateColumns='1fr'; burst(innerWidth*.28,innerHeight*.5) } };
+
+$('lamps').innerHTML=['Python','PyTorch','TensorFlow','scikit-learn','Hugging Face','pandas','Streamlit','FastAPI','Flask','Docker','Git'].map((n,i)=>`<li style="animation-delay:${-i*.73}s;animation-duration:${3.4+i%4*.5}s"><svg viewBox="0 0 92 74" aria-hidden="true"><ellipse cx="46" cy="66" rx="40" ry="5" fill="#ffc766" opacity=".25"/><path class="fl" style="animation-delay:${-i*.21}s" d="M46 4Q62 24 54 36Q46 44 38 36Q30 24 46 4Z" fill="#ffc766"/><path class="fl" d="M46 18Q54 29 49 36Q46 39 43 36Q38 29 46 18Z" fill="#fff6fb"/><path d="M8 36Q46 48 84 36Q78 64 46 64T8 36Z" fill="${['#ff8ac4','#b48bff','#7fb8ff'][i%3]}"/><path d="M16 46Q46 57 76 46" stroke="#1a1147" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/></svg>${n}</li>`).join('');
+
+/* ---- drawings the stars are sampled from ---- */
+const art={
+ text(c,s){ c.canvas.width=1000;c.canvas.height=420; let z=300; const f=()=>c.font=`${z}px "Yatra One","Mukta","Noto Sans Devanagari",serif`; f(); while(c.measureText(s).width>930){z-=8;f()} c.textAlign='center';c.textBaseline='middle'; const g=c.createLinearGradient(60,0,940,0); g.addColorStop(0,W);g.addColorStop(.5,P);g.addColorStop(1,G); c.fillStyle=g; c.fillText(s,500,225) },
+ eye(c,k){ k.l('M30 300Q300 60 570 300Q300 540 30 300Z',P,9); k.l('M62 300Q300 100 538 300Q300 500 62 300Z',P,4); k.o(300,300,112,G,9); k.o(300,300,96,G,3); k.petals(300,300,60,94,16,B); k.o(300,300,50,W,0,1); c.globalCompositeOperation='destination-out'; k.o(322,280,16,W,0,1); c.globalCompositeOperation='source-over';
+  for(let i=0;i<15;i++){ const x=80+i*31.5,u=x/600,y=300-960*u*(1-u)*.5, a=(x-300)/330; k.l(`M${x} ${y-8}Q${x+a*18} ${y-38} ${x+a*52} ${y-62}`,V,6); k.o(x+a*54,y-68,6,G,0,1) }
+  for(let i=0;i<12;i++){ const x=110+i*34.5,u=x/600; k.o(x,300+960*u*(1-u)*.5+20,5,B,0,1) } },
+ brain(c,k){ const h='M296 92C250 46 176 66 170 118C112 118 86 178 112 220C64 248 66 324 112 346C98 408 154 456 204 440C226 492 286 496 296 452Z'; const half=f=>{ c.save(); if(f){c.translate(600,0);c.scale(-1,1)} const q=f?B:P; k.l(h,q,9);
+   ['M276 130C236 118 214 150 236 176S286 196 268 224','M146 176C176 160 206 184 190 216S140 240 160 274','M236 246C204 244 196 282 224 296S276 306 262 340','M122 312C158 300 182 326 172 358','M226 344C196 350 190 394 222 406S266 400 272 428'].forEach((d,i)=>k.l(d,i%2?V:G,6)); for(let i=0;i<7;i++)k.o(282,140+i*46,4,W,0,1); c.restore() }; half(0);half(1);
+   k.l('M300 462Q296 520 330 560M284 466Q276 526 300 566',W,6) },
+ sun(c,k){ k.o(300,250,104,G,9); k.o(300,250,90,G,3); for(let i=0;i<24;i++){ const a=i/24*TAU,r=i%2?178:156; k.l(`M${300+Math.cos(a-.09)*116} ${250+Math.sin(a-.09)*116}L${300+Math.cos(a)*r} ${250+Math.sin(a)*r}L${300+Math.cos(a+.09)*116} ${250+Math.sin(a+.09)*116}`,i%2?P:G,5) }
+   k.l('M244 232Q264 212 284 232Q264 250 244 232ZM316 232Q336 212 356 232Q336 250 316 232Z',W,4); k.o(264,232,6,W,0,1);k.o(336,232,6,W,0,1); k.l('M300 236Q288 270 304 274M262 294Q300 322 338 294',W,5); k.o(300,196,8,P,0,1); k.o(250,276,8,P,0,1);k.o(350,276,8,P,0,1);
+   ['M20 430H400C470 430 470 350 416 354C386 358 390 396 416 392','M60 474H520C590 474 590 560 530 556C496 552 500 514 530 518','M110 518H330C384 518 380 584 336 578'].forEach(d=>{k.l(d,B,8)}); k.l('M30 448H380M80 492H470',V,4) },
+ stupa(c,k){ for(let i=0;i<5;i++){ const y=520-i*62,w=270-i*40; k.l(`M${300-w} ${y}H${300+w}V${y-50}H${300-w}Z`,[P,G,B,P,G][i],7); const n=9-i*2; for(let j=0;j<n;j++){ const x=300+(j-(n-1)/2)*(w*2/n); k.l(`M${x-11} ${y-6}V${y-26}Q${x} ${y-46} ${x+11} ${y-26}V${y-6}`,W,4) } }
+   k.l('M222 208C206 110 394 110 378 208Z',P,8); k.l('M246 200C240 132 360 132 354 200',V,4); k.l('M300 132V40M278 108H322M284 86H316M290 64H310',G,7); k.o(300,32,8,W,0,1); for(let i=0;i<15;i++)k.o(34+i*38,548,5,B,0,1) },
+ scales(c,k){ k.l('M300 70V490M290 70V490',G,6); k.o(296,60,24,G,7); k.o(296,60,9,P,0,1); k.l('M90 176Q300 76 506 132',P,9); k.l('M196 496H396M176 520H416M156 544H436',G,8);
+   const pan=(x,y,q)=>{ k.l(`M${x} ${y}L${x-72} ${y+170}M${x} ${y}L${x+72} ${y+170}`,W,4); k.l(`M${x-88} ${y+172}H${x+88}Q${x+66} ${y+244} ${x} ${y+246}T${x-88} ${y+172}Z`,q,8); for(let i=0;i<5;i++)k.l(`M${x-44+i*22} ${y+186}V${y+222}`,q,4) }; pan(92,180,B); pan(506,136,V); k.petals(92,324,6,26,8,G); k.petals(506,280,6,26,8,G) },
+ bird(c,k){ k.l('M120 250C150 170 250 170 300 230C380 250 440 320 540 330C460 380 330 420 240 370C180 340 130 320 120 250Z',P,9); k.l('M122 236L60 262L124 276',G,7); k.o(172,234,17,W,5);k.o(172,234,6,W,0,1);
+   k.l('M250 270C280 150 380 70 490 60C470 170 420 270 320 320C290 320 260 300 250 270Z',B,8); for(let i=0;i<6;i++)k.l(`M${284+i*9} ${290-i*8}Q${350+i*14} ${236-i*18} ${384+i*17} ${190-i*23}`,i%2?V:G,5);
+   k.l('M470 340L590 300M470 350L596 350M460 362L580 396',G,7); for(let i=0;i<7;i++)k.l(`M${216+i*28} ${342+Math.sin(i/2)*10}q10 -16 20 0`,V,4);
+   k.l('M60 270L92 420M60 270L24 420',W,3); k.l('M4 420H150V518H4Z',W,7); k.l('M4 424L77 478L150 424',P,6); k.o(77,492,8,G,0,1) },
+ lotus(c,k){ const pet=(a,l,w,q)=>{ c.save();c.translate(300,430);c.rotate(a); k.l(`M0 0C${-w} ${-l*.35} ${-w*.8} ${-l*.75} 0 ${-l}C${w*.8} ${-l*.75} ${w} ${-l*.35} 0 0Z`,q,8); k.l(`M0 -24C${-w*.55} ${-l*.4} ${-w*.4} ${-l*.7} 0 ${-l*.84}C${w*.4} ${-l*.7} ${w*.55} ${-l*.4} 0 -24`,q,3); for(let i=1;i<5;i++)k.l(`M0 ${-l*.16*i}V${-l*.16*i-12}`,W,4); c.restore() };
+   [[-1.35,270,60,V],[1.35,270,60,V],[-.92,310,76,B],[.92,310,76,B],[-.46,350,84,P],[.46,350,84,P],[0,380,84,G]].forEach(a=>pet(...a)); for(let r=0;r<3;r++)k.l(`M${110+r*36} ${470+r*28}Q${205+r*18} ${452+r*28} 300 ${470+r*28}T${490-r*36} ${470+r*28}`,B,5) }
+};
+const N=innerWidth<820?9000:17000, AMB=Math.floor(N*.13);
+const kit=c=>({ l(d,q,w){ c.strokeStyle=q;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.stroke(new Path2D(d)) },
+ o(x,y,r,q,w,f){ c.beginPath();c.arc(x,y,r,0,TAU); if(f){c.fillStyle=q;c.fill()}else{c.strokeStyle=q;c.lineWidth=w;c.stroke()} },
+ petals(x,y,a,b,n,q){ for(let i=0;i<n;i++){ c.save();c.translate(x,y);c.rotate(i/n*TAU); this.l(`M${a} 0Q${(a+b)/2} ${-(b-a)*.3} ${b} 0Q${(a+b)/2} ${(b-a)*.3} ${a} 0Z`,q,4); c.restore() } } });
+const amb=new Float32Array(AMB*2).map(()=>Math.random()*2-1);
+function sample(name,txt){
+ const pos=new Float32Array(N*2), col=new Float32Array(N*3); pos.set(amb);
+ for(let i=0;i<AMB;i++){ const q=i%5; col.set(q==1?[1,.75,.9]:q==2?[.7,.85,1]:[1,.96,1],i*3) }
+ if(name==='river'){ for(let i=AMB;i<N;i++){ const x=Math.random()*2-1,r=Math.floor(Math.random()*9),y=1-r*.24; pos[i*2]=x; pos[i*2+1]=y+Math.sin(x*15+r*1.700)*.07; col.set([[.3,.42,.62],[.52,.3,.5],[.4,.34,.62]][r%3],i*3) } return {pos,col} }
+ const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true}); c.canvas.width=c.canvas.height=600; txt?art.text(c,txt):art[name](c,kit(c));
+ const w=c.canvas.width,h=c.canvas.height,d=c.getImageData(0,0,w,h).data,hit=[]; for(let i=0;i<w*h;i++)if(d[i*4+3]>140)hit.push(i);
+ for(let i=AMB;i<N;i++){ const q=hit[Math.floor(Math.random()*hit.length)]||0; pos[i*2]=((q%w+Math.random())/w*2-1)*w/h; pos[i*2+1]=1-(Math.floor(q/w)+Math.random())/h*2; col.set([d[q*4]/255,d[q*4+1]/255,d[q*4+2]/255],i*3) }
+ return {pos,col};
+}
+
+/* ---- star engine ---- */
+const cv=$('stars'), gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
+const secs=[...document.querySelectorAll('[data-s]')]; let W1=1,H1=1,asp=1,dpr=1,ends=[],river=null;
+const mouse={x:9,y:9,tx:9,ty:9}, bu={x:0,y:0,t:9};
+function burst(x,y){ bu.x=(x/W1*2-1)*asp; bu.y=1-y/H1*2; bu.t=0 }
+function measure(){ W1=innerWidth;H1=innerHeight;asp=W1/H1;dpr=Math.min(devicePixelRatio||1,2); cv.width=W1*dpr;cv.height=H1*dpr; if(gl)gl.viewport(0,0,cv.width,cv.height); ends=secs.map(s=>s.getBoundingClientRect().bottom+scrollY); const r=$('river').getBoundingClientRect(); river={l:r.left,t:r.top+scrollY,w:r.width,h:r.height} }
+const wide=()=>W1>820;
+function place(i){ const n=secs[i].dataset.s;
+ if(n==='name'){ const z=Math.min(.5,asp*.4); return [0,.4,z,z] }
+ if(n==='river')return [0,-.1,asp*1.05,.95];
+ if(n==='lotus'){ const z=Math.min(.52,asp*.8); return [0,.4,z,z] }
+ if(!wide()){ const z=Math.min(.44,asp*.86); return [0,.36,z,z] }
+ const z=Math.min(.78,asp*.43); return [(secs[i].classList.contains('r')?-1:1)*asp*.48,0,z,z] }
+measure(); addEventListener('resize',measure); new ResizeObserver(measure).observe(document.body);
+addEventListener('pointermove',e=>{ mouse.tx=(e.clientX/W1*2-1)*asp; mouse.ty=1-e.clientY/H1*2; aim.x=e.clientX; aim.y=e.clientY; aim.t=performance.now() },{passive:true});
+addEventListener('pointerdown',e=>{ if(!calm)burst(e.clientX,e.clientY) },{passive:true});
+const where=()=>{ const y=scrollY+H1/2,r=H1*.38; for(let i=0;i<ends.length-1;i++)if(y<ends[i]+r)return i+Math.max(0,Math.min(1,(y-ends[i]+r)/(2*r))); return ends.length-1 };
+
+const aim={x:innerWidth*.7,y:innerHeight*.3,t:-1e9}, fi={x:-80,y:innerHeight*.4,vx:0,vy:0,a:0};
+const flow=$('flow'), flowLen=flow.getTotalLength();
+function swim(now,dt){
+ let x,y; const k=(scrollY+H1*.55-river.t)/river.h; $('cutr').setAttribute('height',Math.max(0,Math.min(1,k))*102);
+ const inR=k>-.05&&k<1.05; $('fish').style.zIndex=inR?5:2; if(inR){ const q=flow.getPointAtLength(flowLen*Math.max(0,Math.min(1,k))); x=river.l+q.x/100*river.w; y=river.t-scrollY+q.y/100*river.h }
+ else if(now-aim.t<2600){ const s=now/900; x=aim.x+Math.cos(s)*70; y=aim.y+Math.sin(s)*46 }
+ else { const s=now/3800; const q=secs[Math.round(where())],side=q.dataset.s==='name'||q.dataset.s==='river'||q.dataset.s==='lotus'||!wide()?0:q.classList.contains('r')?-1:1; x=W1*(.5+side*.25+(side?.2:.42)*Math.cos(s)); y=H1*(side?.5+.36*Math.sin(s*1.7):.22+.12*Math.sin(s*1.7)) }
+ const f=Math.min(1,dt*60); fi.vx+=(x-fi.x)*.0035*f; fi.vy+=(y-fi.y)*.0035*f; fi.vx*=1-.075*f; fi.vy*=1-.075*f; fi.x+=fi.vx*f; fi.y+=fi.vy*f;
+ const sp=Math.hypot(fi.vx,fi.vy); if(sp>.25){ let d=Math.atan2(fi.vy,fi.vx)-fi.a; d=Math.atan2(Math.sin(d),Math.cos(d)); fi.a+=d*.1*f }
+ $('fish').style.transform=`translate(${fi.x}px,${fi.y}px) rotate(${fi.a}rad) scale(-1,${Math.cos(fi.a)<0?-1:1})`;
+}
+
+async function go(){
+ if(!calm)$('fish').classList.add('on');
+ let draw=()=>{};
+ if(gl){
+  await Promise.race([Promise.all([document.fonts.load('200px "Yatra One"','Anjali'),document.fonts.load('200px "Yatra One"','अंजलि')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+  const shapes={name:sample('',"Anjali"),hindi:sample('',"अंजलि")}; const get=n=>shapes[n]||(shapes[n]=sample(n));
+  const vs=`attribute vec2 A,B2,C,S;attribute vec3 ca,cb;attribute float F;uniform float t,h,T,asp,px;uniform vec4 pa,pb;uniform vec2 mo;uniform vec3 bu;varying vec4 v;
+  void main(){float tt=smoothstep(S.x*.4,S.x*.4+.6,t);float hh=smoothstep(S.y*.4,S.y*.4+.6,h);float m=sin(3.14159*tt);float m2=sin(3.14159*hh);vec2 p;
+  if(F>.5){p=vec2(A.x*asp,A.y);p.y=mod(p.y+1.1+T*.004*(1.+S.x*3.),2.2)-1.1;m=0.;}
+  else{vec2 a=mix(A,C,hh)*pa.zw+pa.xy;vec2 b=B2*pb.zw+pb.xy;p=mix(a,b,tt);float g=S.x*43.+T*.35+tt*3.;p+=(m*(.08+.42*S.y)+m2*.13*S.x)*vec2(cos(g),sin(g));p+=.0045*vec2(sin(T*1.3+S.x*90.),cos(T*1.1+S.y*90.));}
+  vec2 d=p-mo;float l=length(d)+.0001;p+=d/l*.11*exp(-l*l*34.);
+  d=p-bu.xy;l=length(d)+.0001;float w=(l-bu.z*1.5)*6.;p+=d/l*.2*exp(-w*w)*max(0.,1.-bu.z*.7);
+  gl_Position=vec4(p.x/asp,p.y,0.,1.);float tw=.65+.35*sin(T*(1.+S.y*2.5)+S.x*80.);
+  gl_PointSize=px*(F>.5?1.1+2.*S.y*S.y:1.5+1.5*S.y*S.y+m*1.2);v=vec4(mix(ca,cb,tt),(F>.5?.75:.95)*tw);}`;
+  const fs=`precision mediump float;varying vec4 v;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.2,d)*v.a;gl_FragColor=vec4(v.rgb*a,a);}`;
+  const pr=gl.createProgram(); for(const [y,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){ const o=gl.createShader(y); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o)); gl.attachShader(pr,o) } gl.linkProgram(pr); gl.useProgram(pr);
+  const buf={}, put=(n,d,z)=>{ let b=buf[n]; if(!b){ b=buf[n]=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); const a=gl.getAttribLocation(pr,n); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,z,gl.FLOAT,false,0,0) } gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW) };
+  put('S',new Float32Array(N*2).map(Math.random),2); put('F',new Float32Array(N).map((_,i)=>i<AMB?1:0),1);
+  const u=n=>gl.getUniformLocation(pr,n), U={}; for(const n of ['t','h','T','asp','px','pa','pb','mo','bu'])U[n]=u(n);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0,0,0,0);
+  let on=-1,v=where();
+  draw=(T,dt)=>{ const w=where(); v=calm||paused?Math.round(w):v+(w-v)*(1-Math.exp(-dt*7)); const i=Math.min(Math.floor(v+1e-4),secs.length-1), j=Math.min(i+1,secs.length-1);
+   if(i!==on){ on=i; const a=get(secs[i].dataset.s),b=get(secs[j].dataset.s),c=i?a:shapes.hindi; put('A',a.pos,2);put('B2',b.pos,2);put('C',c.pos,2);put('ca',a.col,3);put('cb',b.col,3) }
+   const s=T%11, h=calm||paused?0:s<4.2?0:s<5.7?(s-4.2)/1.5:s<9.5?1:1-(s-9.5)/1.5;
+   mouse.x+=(mouse.tx-mouse.x)*.15; mouse.y+=(mouse.ty-mouse.y)*.15; bu.t+=dt;
+   gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U.t,Math.max(0,Math.min(1,v-i))); gl.uniform1f(U.h,h); gl.uniform1f(U.T,T); gl.uniform1f(U.asp,asp); gl.uniform1f(U.px,dpr*Math.max(1.05,Math.min(1.45,H1/680))); gl.uniform4fv(U.pa,place(i)); gl.uniform4fv(U.pb,place(j)); gl.uniform2f(U.mo,mouse.x,mouse.y); gl.uniform3f(U.bu,bu.x,bu.y,Math.min(bu.t,9)); gl.drawArrays(gl.POINTS,0,N) };
+  const warm=[...new Set(secs.map(s=>s.dataset.s))]; const next=()=>{ const n=warm.shift(); if(n){ get(n); setTimeout(next,60) } }; setTimeout(next,700);
+ }
+ let last=performance.now(),T=0;
+ const tick=now=>{ const dt=Math.min(.05,(now-last)/1000); last=now; if(!paused&&!calm){ T+=dt; swim(now,dt) } draw(T,dt); requestAnimationFrame(tick) }; requestAnimationFrame(tick);
+}
+$('pause').onclick=()=>{ paused=!paused; document.documentElement.classList.toggle('still',paused); $('pause').textContent=paused?'Play':'Pause'; $('pause').setAttribute('aria-pressed',paused) };
+if(calm)$('pause').hidden=true;
+go();
+}
+</script>
+</body>
+</html>
