@@ -94,11 +94,15 @@ section{position:relative}
 .trip{padding:16vh max(5vw,20px) 10vh}
 .trip h2,.lamps h2{text-align:center}
 .river{position:relative;max-width:980px;margin:7vh auto 0}
-.river svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.river>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .stop{position:relative;width:40%;min-height:250px;display:flex;flex-direction:column;justify-content:center}
 .stop:nth-of-type(even){margin-left:60%}
 .stop h3{font-size:clamp(27px,3vw,38px);color:var(--gold)}
 .stop p{color:var(--soft);margin-top:6px}
+.side{fill:none;stroke:#9ad4ff;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 11;animation:side 1.2s linear infinite}
+@keyframes side{to{stroke-dashoffset:-12}}
+.stop.small h3{font-size:clamp(22px,2.2vw,28px);color:var(--sky)}
+.cert{width:54px;margin-bottom:8px;animation:bob 4s ease-in-out infinite alternate}
 
 .lamps{padding:10vh max(4vw,16px) 22vh;overflow:hidden}
 .lamps ul{list-style:none;margin:7vh auto 0;padding:0;max-width:1100px;display:flex;flex-wrap:wrap;justify-content:center;gap:34px 20px}
@@ -122,7 +126,7 @@ footer small{margin-top:38px;font-size:15px;color:var(--soft);max-width:44em}
  .work,.work.r{display:flex;align-items:flex-end;min-height:150svh;padding:62svh 14px 8svh}
  .work>div{max-width:620px;margin:auto;background:rgba(17,10,49,.93);border-radius:30px 30px 30px 8px;padding:28px 22px}
  .toy{background:var(--night);padding:16px;margin-inline:-6px}
- .stop{width:46%;min-height:230px}.stop:nth-of-type(even){margin-left:54%}
+ .side{display:none} .stop{width:46%;min-height:230px}.stop:nth-of-type(even){margin-left:54%}
  #fish{width:60px;height:34px;margin:-17px 0 0 -30px}
  .boats ul{grid-template-columns:minmax(0,1fr)}
  .lamps li{width:100px}.lamps ul{gap:26px 10px}
@@ -234,10 +238,11 @@ footer small{margin-top:38px;font-size:15px;color:var(--soft);max-width:44em}
 <section class="trip" id="journey" data-s="river">
  <h2>Follow the fish</h2>
  <div class="river" id="river">
-  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0C50 8 60 10 60 17S40 40 40 50S60 72 60 83S50 94 50 100" fill="none" stroke="#33207a" stroke-width="46" vector-effect="non-scaling-stroke"/><clipPath id="cut"><rect id="cutr" x="-50" y="-1" width="200" height="0"/></clipPath><path id="flow" clip-path="url(#cut)" d="M50 0C50 8 60 10 60 17S40 40 40 50S60 72 60 83S50 94 50 100" fill="none" stroke="#9ad4ff" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+  <svg viewBox="0 0 100 133" preserveAspectRatio="none" aria-hidden="true"><path class="side" d="M60 83C54 79 52 87 45 83" vector-effect="non-scaling-stroke"/><path d="M50 0C50 8 60 10 60 17S40 40 40 50S60 72 60 83S40 105 40 116S50 127 50 133" fill="none" stroke="#33207a" stroke-width="46" vector-effect="non-scaling-stroke"/><clipPath id="cut"><rect id="cutr" x="-50" y="-1" width="200" height="0"/></clipPath><path id="flow" clip-path="url(#cut)" d="M50 0C50 8 60 10 60 17S40 40 40 50S60 72 60 83S40 105 40 116S50 127 50 133" fill="none" stroke="#9ad4ff" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
   <div class="stop"><h3>IIT Patna</h3><p>Research internship under Dr. Sriparna Saha. I cleaned and explored thousands of records on Indian culture, from food to festivals.</p></div>
   <div class="stop"><h3>IIIT Allahabad</h3><p>Summer internship under Prof. Manish Kumar, May to July 2026. I built the air quality framework from raw data to a working app.</p></div>
-  <div class="stop"><h3>Right now</h3><p>Finishing MaithBhoj-MM and the paper about it, and building the Nalanda office website.</p></div>
+  <div class="stop small"><svg class="cert" viewBox="0 0 64 52" aria-hidden="true"><rect x="3" y="3" width="58" height="36" rx="5" fill="#fff6fb"/><path d="M13 14H40M13 22H34M13 30H28" stroke="#b48bff" stroke-width="4" stroke-linecap="round"/><path d="M42 34L39 50L47 45L55 50L52 34Z" fill="#a2407f"/><circle cx="47" cy="29" r="9" fill="#ffc766"/></svg><h3>Nalanda</h3><p>A project internship, with a certificate. Our team built a complaint tracking website for a local government office.</p></div>
+  <div class="stop"><h3>Right now</h3><p>Finishing MaithBhoj-MM and the paper about it.</p></div>
  </div>
 </section>
 
@@ -350,8 +355,8 @@ const where=()=>{ const y=scrollY+H1/2,r=H1*.38; for(let i=0;i<ends.length-1;i++
 const aim={x:innerWidth*.7,y:innerHeight*.3,t:-1e9}, fi={x:-80,y:innerHeight*.4,vx:0,vy:0,a:0};
 const flow=$('flow'), flowLen=flow.getTotalLength();
 function swim(now,dt){
- let x,y; const k=(scrollY+H1*.55-river.t)/river.h; $('cutr').setAttribute('height',Math.max(0,Math.min(1,k))*102);
- const inR=k>-.05&&k<1.05; $('fish').style.zIndex=inR?5:2; if(inR){ const q=flow.getPointAtLength(flowLen*Math.max(0,Math.min(1,k))); x=river.l+q.x/100*river.w; y=river.t-scrollY+q.y/100*river.h }
+ let x,y; const k=(scrollY+H1*.55-river.t)/river.h; $('cutr').setAttribute('height',Math.max(0,Math.min(1,k))*136);
+ const inR=k>-.05&&k<1.05; $('fish').style.zIndex=inR?5:2; if(inR){ const q=flow.getPointAtLength(flowLen*Math.max(0,Math.min(1,k))); x=river.l+q.x/100*river.w; y=river.t-scrollY+q.y/133*river.h }
  else if(now-aim.t<2600){ const s=now/900; x=aim.x+Math.cos(s)*70; y=aim.y+Math.sin(s)*46 }
  else { const s=now/3800; const q=secs[Math.round(where())],side=q.dataset.s==='name'||q.dataset.s==='river'||q.dataset.s==='lotus'||!wide()?0:q.classList.contains('r')?-1:1; x=W1*(.5+side*.25+(side?.2:.42)*Math.cos(s)); y=H1*(side?.5+.36*Math.sin(s*1.7):.22+.12*Math.sin(s*1.7)) }
  const f=Math.min(1,dt*60); fi.vx+=(x-fi.x)*.0035*f; fi.vy+=(y-fi.y)*.0035*f; fi.vx*=1-.075*f; fi.vy*=1-.075*f; fi.x+=fi.vx*f; fi.y+=fi.vy*f;
