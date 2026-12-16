@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Anjali Singh. Multimodal AI, Indic languages and responsible AI.">
+<img src="assets/hero.svg" width="100%" alt="Anjali Singh. Multimodal AI, machine learning and responsible AI.">
 
 <br>
 
-**B.Tech in Computer Science (AI and ML) · Birla Institute of Technology, Mesra, Patna Campus**
+**AI and machine learning student · India**
 
-I build machine learning systems and test whether they really work, with a focus on languages that AI often leaves behind.
+I enjoy turning ideas into working AI projects, from language and vision to health and climate.
 
 <br>
 
@@ -17,7 +17,7 @@ I build machine learning systems and test whether they really work, with a focus
 <a href="https://github.com/Anjali845-git/IIITA-Air-Quality-Prediction-Framework"><img src="assets/card-air.svg" width="49%" alt="Air quality framework, IIIT Allahabad internship"></a>
 <a href="https://github.com/Anjali845-git/nalanda-project/tree/phase-3"><img src="assets/card-nalanda.svg" width="49%" alt="Nalanda grievance management, team project"></a>
 <a href="https://github.com/Anjali845-git/bias-measurement-ml"><img src="assets/card-bias.svg" width="49%" alt="Gender bias testing in an income classifier"></a>
-<a href="https://github.com/Anjali845-git/AI_for_Sustainability"><img src="assets/card-delhi.svg" width="49%" alt="Delhi airshed audit from satellite images"></a>
+<a href="https://github.com/Anjali845-git/email-triage-env"><img src="assets/card-email.svg" width="49%" alt="Email triage environment for AI agents"></a>
 
 <br>
 
